@@ -38,7 +38,7 @@ the model inside **container** (e.g. restart = always;). In the current
 version, every keyword entered inside **container** is either checked
 against the [Compose file version 3 reference](https://docs.docker.com/compose/compose-file/) or [Kubernetes API Reference Docs Deployment v1 apps](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.16/\#deployment-v1-apps), so only valid keywords can be
 used. **Note: at the moment the Typhon API needs the containers to have
-a hostname, so the Key** hostname **must not be altered.**
+a hostname, so the Key** `hostname` **must not be altered.**
 
 ```
 import Test.tmlx
@@ -104,7 +104,7 @@ database DocumentDatabase : mongo {
 **Listing 3** The generated template for DocumentDatabase.tdl
 
 ```
-**database** RelationalDatabase : mysql {
+database RelationalDatabase : mysql {
 	environment {
 		MYSQL_ROOT_PASSWORD = example ;
 	}
