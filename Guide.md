@@ -1,6 +1,38 @@
 *The following section describes the usage of the TyphonDL toolset. It is
-assumed that user has already downloaded and installed the various tools
+assumed that the user has already downloaded and installed the various tools
 and plugins needed and created a TyphonML model*
+
+For a full description see [D3.5](https://github.com/typhon-project/internal-material/blob/master/WP3/D3.5/TYPHON_D3.5_OptimizedHybridPolystoreVMAssemblyTools_v1.1.docx)
+
+A TyphonDL model can be created with the help of the [TyphonDL Creation Wizard](#typhondl-creation-wizard) from the ML model. The wizard uses the previously defined (default or use-case specific) [Templates](#templates) and creates a TyphonDL model file and additional model files for every database that can be edited with the [textual editor](#typhondl-editor). When the DL model is ready, the [TyphonDL Script Generator](#typhondl-script-generation) can be used to generate technology dependent deployment scripts.
+
+### Templates
+The TyphonDL plugin comes with a set of default `DB` and `DBType` templates, that can be viewed, imported, exported and edited in _Eclipse → Window → Preferences → TyphonDL → Templates_ (see Figure 1). Here, additional templates can be added, or company specific `DB` settings can be defined and used for creating a new Polystore deployment.
+![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/templates.png)
+
+### TyphonDL Creation Wizard
+To create a TyphonDL model from a TyphonML model the TyphonDL Wizard has to be started by selecting the given ML model (.xmi file) and selecting Create TyphonDL model in the Typhon context menu. 
+On the first page of the wizard (see Figure 2) the name for the TyphonDL model has to be entered and a deployment technology such as Docker Compose, or Kubernetes has to be chosen from a dropdown menu. The selected technology will be included in the model in the form of `Clustertype` which is used when defining a `Cluster`.
+
+The Analytics component (see [D5.5](https://github.com/typhon-project/internal-material/tree/master/WP5/D5.5)) can be activated and deployment scripts can be created to either run it alongside the other Polystore components, or to run it on a different machine. An already running Analytics component can also be added to the model by giving its URI. For the UI to be reachable by the API, the API URI (consisting of host and port) has to be given to the Wizard. If Swarm Mode or Kubernetes is used, it is possible to scale the stateless parts of the Polystore, i.e. the API and the QL server.
+
+![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/wizard1.png)
+
+If the Analytics component is to be generated, an optional page (see Figure 3) appears after the first one. Here, the Analytics component can be configured.
+
+![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/wizard2.png)
+
+TyphonML provides an XMI representation of the ML model that is parsed by the TyphonDL Wizard and that filters out the databases to be deployed by TyphonDL. For each database the second page of the wizard (see Figure 4) provides the possibility to choose one of the following options: 
+1.	Use a pre-existing `DB` model file  if a file with the name _<databasename>.tdl_ exists in the project folder.
+2.	Create a new `DB` model object by choosing a template from the drop down menu. 
+3.	Use an existing externally running database. A `DB` model object with the flag external, an `URI` and the `DBType` of the selected template is created. 
+4.	If Kubernetes is chosen on the first page, the option to use a Helm Chart  is added. Here, one of the templates already containing a `HelmList` should be chosen, their names all start with “Helm”. Otherwise a new default `HelmList` using bitnami  as Helm Repo is created.
+In each of the above cases, the resulting `DB` model object is cached in the Creation Wizard for further configuration on the next pages.
+
+![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/wizard3.png)
+
+### TyphonDL Editor
+### TyphonDL Script Generation
 
 At this point, the class design has finished and the Typhon DL model can
 be created. To do so, right click on the generated .xmi (or .tmlx) file
