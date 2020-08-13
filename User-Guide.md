@@ -45,7 +45,14 @@ In Figure 5 an example `DB` configuration is shown. If the `DB` is not set to ex
 
 **Figure 5** TyphonDL Creation Wizard: Further database configuration (MariaDB container)
 
-Here database settings for VehicleMetadataDB are presented. The previously chosen `DBType` is shown on the top of the page – here MariaDB (compare to Figure 4). The template (see Figure 1) has a given username (root) and only allows to choose the password. The Wizard provides the possibility to generate a 16 digit password containing small and capital letters and numbers. If a different image version should be used, it can be defined in the “Image used” group. Next, container resources can be defined by checking the respective checkboxes. This will add a `Resources` object to the `Container`. CPU is measured in CPU units, given as the fragment of available processing time (0.2 = 20%). Memory is measured in bytes and is expressed as integer using one of these suffixes: T, G, M, K. It’s possible - though not recommended in production - to publish a database container with a given “Published Port” in the “Ports” group. This will add a `Ports` object to the `Container`. At the bottom of this page volume specifications can be entered. The template has example default values for the volume path, volume name and the volume type. An example of how to add a volume is illustrated in Figure 6 as part of configuration options for the MongoDB VehicleDataDB container.
+Here database settings for VehicleMetadataDB are presented. The previously chosen `DBType` is shown on the top of the page – here MariaDB (compare to Figure 4). 
+1. **Credentials:** The template (see Figure 1) has a given username (root) and only allows to choose the password. The Wizard provides the possibility to generate a 16 digit password containing small and capital letters and numbers.
+2. **Image used: ** If a different image version should be used, it can be defined in the “Image used” group. 
+3. **Container Resources:** Container resources can be defined by checking the respective checkboxes. This will add a `Resources` object to the `Container`. CPU is measured in CPU units, given as the fragment of available processing time (0.2 = 20%). Memory is measured in bytes and is expressed as integer using one of these suffixes: T, G, M, K. 
+4. **Ports:** It’s possible - though not recommended in production - to publish a database container with a given “Published Port” in the “Ports” group. This will add a `Ports` object to the `Container`. 
+5. **Volumes:** At the bottom of this page volume specifications can be entered. The template has example default values for the volume path, volume name and the volume type. 
+
+An example of how to add a volume is illustrated in Figure 6 as part of configuration options for the MongoDB VehicleDataDB container.
 
 ![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/volumes2.png)
 
