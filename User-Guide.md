@@ -39,20 +39,28 @@ In each of the above cases, the resulting `DB` model object is cached in the Cre
 
 **Figure 4** TyphonDL Creation Wizard: Choosing the DBMS for each database (Docker Compose vs. Kubernetes)
 
-In Figure 5 two example `DB` configurations are shown. If the `DB` is not set to external, a Container model object for each database is created and cached together with the `DB` object in the Wizard. The `Container` gets an `URI` object with the value `<containerName>:<containerPort>`. This `URI` is parsed by the API to know where to reach each database.
+In Figure 5 an example `DB` configuration is shown. If the `DB` is not set to external, a Container model object for each database is created and cached together with the `DB` object in the Wizard. The `Container` gets an `URI` object with the value `<containerName>:<containerPort>`. This `URI` is parsed by the API to know where to reach each database.
 
-![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/wizard4.1.png)
+![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/volumes1.png)
 
-**Figure 5** TyphonDL Creation Wizard: Further database configuration (MariaDB container vs. MongoDB container)
+**Figure 5** TyphonDL Creation Wizard: Further database configuration (MariaDB container)
 
-On the left side of Figure 5 database settings for VehicleMetadataDB are presented. The previously chosen `DBType` is shown on the top of the page – here MariaDB (compare to Figure 4). The template (see Figure 1) has a given username (root) and only allows to choose the password. The Wizard provides the possibility to generate a 16 digit password containing small and capital letters and numbers. If a different image version should be used, it can be defined in the “Image used” group. Next, container resources can be defined by checking the respective checkboxes. This will add a `Resources` object to the `Container`. CPU is measured in CPU units, given as the fragment of available processing time (0.2 = 20%). Memory is measured in bytes and is expressed as integer using one of these suffixes: T, G, M, K. It’s possible - though not recommended in production - to publish a database container with a given “Published Port” in the “Ports” group. This will add a `Ports` object to the `Container`.
-On the left side of Figure 5, the MongoDB TextWarningData can be configured. Here, both username and password can be chosen. Additionally, to the options above, it’s allowed to replicate the MongoDB  if Docker Compose is used. If the Primary/Secondary option is chosen, a `Replication` object is added to the `Container`. The number of total Replicas denotes the number of additionally created containers.
-On the left side of Figure 6, the database settings for VehicleDataDB, an external MongoDB (compare with the checkbox in Figure 4:left) are presented. Additionally, to setting the `Credentials`, the user has to give an `URI` pointing to the database in the “Database Address” group.
+In Figure 5 database settings for VehicleMetadataDB are presented. The previously chosen `DBType` is shown on the top of the page – here MariaDB (compare to Figure 4). The template (see Figure 1) has a given username (root) and only allows to choose the password. The Wizard provides the possibility to generate a 16 digit password containing small and capital letters and numbers. If a different image version should be used, it can be defined in the “Image used” group. Next, container resources can be defined by checking the respective checkboxes. This will add a `Resources` object to the `Container`. CPU is measured in CPU units, given as the fragment of available processing time (0.2 = 20%). Memory is measured in bytes and is expressed as integer using one of these suffixes: T, G, M, K. It’s possible - though not recommended in production - to publish a database container with a given “Published Port” in the “Ports” group. This will add a `Ports` object to the `Container`. At the bottom of this page volume specifications can be entered. It is possible to add multiple volumes using the "Add" button. For each volume specification, at least the volume path must be entered. The template has default values for the volume path, volume name and the volume type. For Docker-Compose, the default value type in the template is 'volume'. 
+
+In Figure 6, the configuration options for the MongoDB TextWarningData is shown. 
+
+![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/replication.png)
+
+**Figure 6** TyphonDL Creation Wizard: Further database configuration (MongoDB container)
+
+Here, both username and password can be chosen. Additionally, to the options above, it’s allowed to replicate the MongoDB  if Docker Compose is used. If the Primary/Secondary option is chosen, a `Replication` object is added to the `Container`. The number of total Replicas denotes the number of additionally created containers.
+
+On the left side of Figure 7, the database settings for VehicleDataDB, an external MongoDB (compare with the checkbox in Figure 4:left) are presented. Additionally, to setting the `Credentials`, the user has to give an `URI` pointing to the database in the “Database Address” group.
 An example for using Helm charts in the `DB` AppData (compare with the checkbox in Figure 4:right) is given on the right side of Figure 6. The template for MariaDB Galera already contains the repository settings. The user can specify the use of a custom values file. If the valuesFile field contains the repository name (here “bitnami”), the default values provided by the chart are taken.
 
 ![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/wizard4.2.png)
 
-**Figure 6** TyphonDL Creation Wizard: Further database configuration (MongoDB external database vs. MariaDB Galera Cluster)
+**Figure 7** TyphonDL Creation Wizard: Further database configuration (MongoDB external database vs. MariaDB Galera Cluster)
 
 When the wizard is finished, the following TyphonDL files get added to the project:
 •	TyphonDL model file with the name that was given in the wizard-
