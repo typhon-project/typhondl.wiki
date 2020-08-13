@@ -39,7 +39,7 @@ In each of the above cases, the resulting `DB` model object is cached in the Cre
 
 **Figure 4** TyphonDL Creation Wizard: Choosing the DBMS for each database (Docker Compose vs. Kubernetes)
 
-In Figure 5 an example `DB` configuration is shown. If the `DB` is not set to external, a Container model object for each database is created and cached together with the `DB` object in the Wizard. The `Container` gets an `URI` object with the value `<containerName>:<containerPort>`. This `URI` is parsed by the API to know where to reach each database.
+In Figure 5 an example `DB` configuration is shown. If the `DB` is not set to external, a `Container` model object for each database is created and cached together with the `DB` object in the Wizard. The `Container` gets an `URI` object with the value `<containerName>:<containerPort>`. This `URI` is parsed by the API to know where to reach each database.
 
 ![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/volumes1.png)
 
