@@ -93,7 +93,7 @@ Renaming the clustertype (by using _Shift+Alt+R_ or _Right click -> Rename Eleme
 
 ![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/refactor.png)
 
-** Figure 8** TyphonDL refactor clustertype
+**Figure 8** TyphonDL refactor clustertype
 
 ### TyphonDL Script Generation
 
