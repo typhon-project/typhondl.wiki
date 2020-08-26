@@ -88,6 +88,13 @@ platform platformName : AWS {
 
 **Figure 7** TyphonDL textual editor with syntax highlighting and auto completion
 
+#### Refactoring the `clustertype`
+Renaming the clustertype (by using _Shift+Alt+R_ or _Right click -> Rename Element_) opens a dialog (see Figure 8:left) in which the user can select a new clustertype and adjust API host and published port. If the Analytics component is used, another dialog opens, allowing the user to adjust the analytics settings (see Figure 8:right). Changing the clustertype without using refactoring may result in invalid deployment scripts.
+
+![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/refactor.png)
+
+** Figure 8** TyphonDL refactor clustertype
+
 ### TyphonDL Script Generation
 
 To create deployment scripts the TyphonDL Script Generator has to be started by selecting the created and completed DL model (main model file) and choosing Generate Deployment Scripts in the TyphonDL context menu. A folder with the name of the DL model is generated. It contains all files necessary to run the Polystore deployment.
