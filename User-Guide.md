@@ -93,7 +93,7 @@ platform platformName : AWS {
 **Figure 9** TyphonDL textual editor with syntax highlighting and auto completion
 
 #### Refactoring the `clustertype`
-Renaming the clustertype (by using _Shift+Alt+R_ or _Right click -> Rename Element_) opens a dialog (see Figure 10:left) in which the user can select a new clustertype and adjust API host and published port. If the Analytics component is used, another dialog opens, allowing the user to adjust the analytics settings (see Figure 10:right). Changing the clustertype without using refactoring may result in invalid deployment scripts.
+Renaming the clustertype (by using _Shift+Alt+R_ or _Right click -> Rename Element_) opens a dialog (see Figure 10:left) in which the user can select a new clustertype and adjust API's, UI's and DB's published ports. If the Analytics component is used, another dialog opens, allowing the user to adjust the analytics settings (see Figure 10:right). Changing the clustertype without using refactoring may result in invalid deployment scripts.
 
 ![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/refactor.png)
 
