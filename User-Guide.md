@@ -56,7 +56,7 @@ Here database settings for VehicleMetadataDB are presented. The previously chose
 2. **Image used:** If a different image version should be used, it can be defined in the “Image used” group. 
 3. **Container Resources:** Container resources can be defined by checking the respective checkboxes. This will add a `Resources` object to the `Container`. CPU is measured in CPU units, given as the fragment of available processing time (0.2 = 20%). Memory is measured in bytes and is expressed as integer using one of these suffixes: T, G, M, K. 
 4. **Ports:** It’s possible - though not recommended in production - to publish a database container with a given “Published Port” in the “Ports” group. This will add a `Ports` object to the `Container`. 
-5. **Volumes:** At the bottom of this page volume specifications can be entered. The template has a default named volume with values for the volume path, volume name and the volume type for each DBMS. 
+5. **Volumes:** At the bottom of this page volume specifications can be entered. The template has a default named volume with values for the volume path, volume name and the volume type for each DBMS. To add a volume, clicking on the "Add" button results in the "New Volume" pop-up window. Here, the volume name, the volume type and the path for the volume can be entered. For Docker-Compose, by default the volume type is selected as 'volume'. To add a new volume at least the volume path must be entered. When a (or multiple) volume(s) is/are added, a `Volumes` object is added to the `Container` consisting of each added volume.
 
 An example of how to add a volume is illustrated in Figure 7 as part of configuration options for the MongoDB VehicleDataDB container.
 
@@ -64,9 +64,7 @@ An example of how to add a volume is illustrated in Figure 7 as part of configur
 
 **Figure 7** TyphonDL Creation Wizard: Further database configuration (MongoDB container) and adding a new volume 
 
-Here, both username and password can be chosen. 
-1. **Replication:** Additionally, to the options above, it’s allowed to replicate the MongoDB  if Docker Compose is used. If the Primary/Secondary option is chosen, a `Replication` object is added to the `Container`. The number of total Replicas denotes the number of additionally created containers. 
-2. **Volumes:** To add a volume, clicking on the "Add" button results in the "New Volume" pop-up window. Here, the volume name, the volume type and the path for the volume can be entered. For Docker-Compose, by default the volume type is selected as 'volume'. To add a new volume at least the volume path must be entered. When a (or multiple) volume(s) is/are added, a `Volumes` object is added to the `Container` consisting of each added volume.  
+6. **Replication:** Additionally, to the options above, it’s allowed to replicate the MongoDB  if Docker Compose is used. If the Primary/Secondary option is chosen, a `Replication` object is added to the `Container`. The number of total Replicas denotes the number of additionally created containers. 
 
 On the left side of Figure 8, the database settings for VehicleDataDB, an external MongoDB (compare with the checkbox in Figure 5:left) are presented. Additionally, to setting the `Credentials`, the user has to give an `URI` pointing to the database in the “Database Address” group.
 An example for using Helm charts in the `DB` AppData (compare with the checkbox in Figure 5:right) is given on the right side of Figure 7. The template for MariaDB Galera already contains the repository settings. The user can specify the use of a custom values file. If the valuesFile field contains the repository name (here “bitnami”), the default values provided by the chart are taken.
