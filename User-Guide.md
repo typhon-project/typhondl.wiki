@@ -74,10 +74,10 @@ An example for using Helm charts in the `DB` AppData (compare with the checkbox 
 **Figure 8** TyphonDL Creation Wizard: Further database configuration (MongoDB external database vs. MariaDB Galera Cluster)
 
 When the wizard is finished, the following TyphonDL files get added to the project:
-•	TyphonDL model file with the name that was given in the wizard-
-•	Properties file needed to [generate](#typhondl-script-generation) deployment scripts.
-•	One model file for each database.
-•	One model file containing the DBTypes.
+* TyphonDL model file with the name that was given in the wizard-
+* Properties file needed to [generate](#typhondl-script-generation) deployment scripts.
+* One model file for each database.
+* One model file containing the DBTypes.
 
 ### TyphonDL Editor
 Xtext provides a textual editor with syntax highlighting, auto completion and an outline view. If the project that includes the models holds an Xtext nature, the TyphonDL Creation Wizard automatically adds it to the project, and linking between files shown in Figure 9 is also provided.
