@@ -22,13 +22,13 @@ The Analytics component (see [D5.5](https://github.com/typhon-project/internal-m
 
 **Figure 2** TyphonDL Creation Wizard: page one
 
-On the next page the Polystore components API, UI and QL server can be configured. If Swarm Mode or Kubernetes is used, it is possible to scale the stateless parts of the Polystore, i.e. the API and the QL server. Resource limits and reservations can be given to the API and QL server. And the published port of the API and UI can be adjusted.
+On the next page the Polystore components API, UI and QL server can be configured (see Figure 3). If Swarm Mode or Kubernetes is used, it is possible to scale the stateless parts of the Polystore, i.e. the API and the QL server. Resource limits and reservations can be given to the API and QL server. And the published port of the API and UI can be adjusted.
 
 ![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/wizardPolystorePage.png)
 
 **Figure 3** TyphonDL Creation Wizard: Configuring the API, UI and QL server
 
-If the Analytics component is to be generated, an optional page (see Figure 4) appears after the first one. Here, the Analytics component can be configured.
+If the Analytics component is to be generated, an optional page (see Figure 4) appears after the first one. Here, the Analytics component can be configured, including the published ports of the Evolution component.
 
 ![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/wizard2.png)
 
