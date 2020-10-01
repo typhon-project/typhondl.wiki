@@ -56,7 +56,7 @@ Here database settings for VehicleMetadataDB are presented. The previously chose
 2. **Image used:** If a different image version should be used, it can be defined in the “Image used” group. 
 3. **Container Resources:** Container resources can be defined by checking the respective checkboxes. This will add a `Resources` object to the `Container`. CPU is measured in CPU units, given as the fragment of available processing time (0.2 = 20%). Memory is measured in bytes and is expressed as integer using one of these suffixes: T, G, M, K. 
 4. **Ports:** It’s possible - though not recommended in production - to publish a database container with a given “Published Port” in the “Ports” group. This will add a `Ports` object to the `Container`. 
-5. **Volumes:** At the bottom of this page volume specifications can be entered. The template has example default values for the volume path, volume name and the volume type. 
+5. **Volumes:** At the bottom of this page volume specifications can be entered. The template has a default named volume with values for the volume path, volume name and the volume type for each DBMS. 
 
 An example of how to add a volume is illustrated in Figure 7 as part of configuration options for the MongoDB VehicleDataDB container.
 
