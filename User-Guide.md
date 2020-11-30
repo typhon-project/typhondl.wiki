@@ -8,7 +8,7 @@ A TyphonDL model can be created with the help of the [TyphonDL Creation Wizard](
 
 ### Templates
 The TyphonDL plugin comes with a set of default `DB` and `DBType` templates, that can be viewed, imported, exported and edited in _Eclipse → Window → Preferences → TyphonDL → Templates_ (see Figure 1). Here, additional templates can be added, or company specific `DB` settings can be defined and used for creating a new Polystore deployment.
-![](https://github.com/typhon-project/typhondl/blob/master/documentation/wiki/templates.png)
+![](templates.png)
 
 **Figure 1** TyphonDL DB Template preferences
 
